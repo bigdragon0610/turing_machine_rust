@@ -1,6 +1,6 @@
 | 状態  | 0                  | 1                        | B                  | 
 | ----- | ------------------ | ------------------------ | ------------------ | 
-| Init  | 右<br>Init         | 右<br>Init               | 左<br>Add          | 
-| Add   | 1を書き込む<br>End | 0を書き込む<br>左<br>Add | 1を書き込む<br>End | 
-| End   | 左<br>End          | 左<br>End                | 右<br>Print        | 
-| Print | プリント<br>Print  | プリント<br>Print        | 終了               | 
+| Init  | 右へ<br>Init         | 右へ<br>Init               | 左へ<br>Add          | 
+| Add   | 1を書き込む<br>End | 0を書き込む<br>左へ<br>Add | 1を書き込む<br>End | 
+| End   | 左へ<br>End          | 左へ<br>End                | 右へ<br>Print        | 
+| Print | 出力<br>Print  | 出力<br>Print        | 実行終了         | 
