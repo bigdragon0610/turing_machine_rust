@@ -1,56 +1,86 @@
-fn main() {
-    let mut tape: Vec<char> = "BB11119BB".chars().collect();
-    let mut state = State::Init;
-    let mut index = 2; // 恣意的な値！
-
-    loop {
-        match state {
-            State::Init => {
-                if tape[index] == 'B' {
-                    index -= 1;
-                    state = State::Add;
-                } else {
-                    index += 1;
-                }
-            }
-            State::Add => match tape[index] {
-                '0' => {
-                    tape[index] = '1';
-                    state = State::End;
-                }
-                '1' => {
-                    tape[index] = '0';
-                    index -= 1;
-                }
-                'B' | _ => {
-                    tape[index] = '1';
-                    state = State::End;
-                }
-            },
-            State::End => {
-                if tape[index] == 'B' {
-                    index += 1;
-                    state = State::Print;
-                } else {
-                    index -= 1;
-                }
-            }
-            State::Print => {
-                if tape[index] == 'B' {
-                    break;
-                } else {
-                    print!("{}", tape[index]);
-                    index += 1;
-                }
-            }
-        }
-    }
-}
-
-#[derive(PartialEq)]
+#[derive(Debug, PartialEq)]
 enum State {
     Init,
     Add,
     End,
     Print,
+}
+
+#[derive(Debug)]
+struct Machine {
+    tape: Vec<char>,
+    state: State,
+    index: usize,
+}
+
+impl Machine {
+    fn new(num: &str) -> Self {
+        Self {
+            tape: format!("BB{num}BB").chars().collect(),
+            state: State::Init,
+            index: 2,
+        }
+    }
+
+    fn move_right(&mut self) {
+        self.index += 1;
+    }
+
+    fn move_left(&mut self) {
+        self.index -= 1;
+    }
+
+    fn write_char(&mut self, char: char) {
+        self.tape[self.index] = char;
+    }
+
+    fn change_state(&mut self, state: State) {
+        self.state = state;
+    }
+
+    fn run(&mut self) {
+        let char = self.tape[self.index];
+        match self.state {
+            State::Init => {
+                if char == 'B' {
+                    self.move_left();
+                    self.change_state(State::Add);
+                } else {
+                    self.move_right();
+                }
+            }
+            State::Add => match char {
+                '1' => {
+                    self.write_char('0');
+                    self.move_left();
+                }
+                '0' | 'B' | _ => {
+                    self.write_char('1');
+                    self.change_state(State::End);
+                }
+            },
+            State::End => {
+                if char == 'B' {
+                    self.move_right();
+                    self.change_state(State::Print);
+                } else {
+                    self.move_left();
+                }
+            }
+            State::Print => {
+                if char == 'B' {
+                    return;
+                } else {
+                    print!("{}", char);
+                    self.move_right();
+                }
+            }
+        }
+        self.run();
+    }
+}
+
+fn main() {
+    let mut machine = Machine::new("11111");
+    machine.run();
 }
